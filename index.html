@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار محور اللغة العربية - نموذج 10 | صفحة ببساطة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EC;
+    --cream-2:#F3E9DA;
+    --paper:#FFFDF9;
+    --maroon:#6E1E36;
+    --maroon-dark:#45111F;
+    --maroon-light:#9A3C57;
+    --gold:#C79A3C;
+    --green:#2F7D5C;
+    --green-light:#E5F3EC;
+    --red:#B4394A;
+    --red-light:#FBE8E9;
+    --ink:#2C1B22;
+    --ink-soft:#6B5460;
+    --shadow: 0 10px 30px rgba(69,17,31,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 8% 12%, rgba(110,30,54,0.06), transparent 40%),
+      radial-gradient(circle at 92% 88%, rgba(199,154,60,0.10), transparent 40%),
+      var(--cream);
+    font-family:'Tajawal','Cairo',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:18px 12px 60px;
+  }
+  .wrap{width:100%;max-width:720px;}
+
+  /* ===== Header ===== */
+  .brandbar{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--paper);
+    border:1px solid var(--cream-2);
+    border-radius:20px;
+    padding:12px 18px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .logo{
+    width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(160deg,var(--maroon),var(--maroon-dark));
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    box-shadow: inset 0 0 0 2px rgba(199,154,60,0.5);
+  }
+  .logo svg{width:26px;height:26px;}
+  .brand-text{line-height:1.15;}
+  .brand-text .name{font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;color:var(--maroon);}
+  .brand-text .sub{font-size:11px;color:var(--ink-soft);}
+  .timer{
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:18px;
+    background:var(--maroon);color:#fff;
+    padding:8px 16px;border-radius:14px;
+    min-width:78px;text-align:center;
+    letter-spacing:1px;
+    box-shadow: 0 4px 10px rgba(110,30,54,0.35);
+  }
+  .timer.warn{background:var(--red);animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+
+  /* ===== Hero / Start screen ===== */
+  .hero{
+    background:linear-gradient(150deg,var(--maroon) 0%, var(--maroon-dark) 100%);
+    border-radius:24px;
+    padding:34px 26px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.12;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0 18px, rgba(255,255,255,.6) 18px 19px),
+      repeating-linear-gradient(-45deg, transparent 0 18px, rgba(255,255,255,.6) 18px 19px);
+  }
+  .hero .eyebrow{
+    position:relative;font-size:13px;letter-spacing:2px;color:var(--gold);
+    font-weight:700;margin-bottom:8px;
+  }
+  .hero h1{
+    position:relative;font-family:'Cairo',sans-serif;font-weight:900;
+    font-size:28px;margin:0 0 10px;
+  }
+  .hero p{position:relative;color:#f1dfe3;font-size:14.5px;margin:0 0 22px;line-height:1.8;}
+  .hero-stats{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+  .hero-stat{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;padding:10px 16px;min-width:96px;
+  }
+  .hero-stat b{display:block;font-family:'Cairo',sans-serif;font-size:20px;color:var(--gold);}
+  .hero-stat span{font-size:11px;color:#f1dfe3;}
+  .btn{
+    border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:800;
+    border-radius:14px;padding:14px 26px;font-size:15px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    position:relative;
+    background:var(--gold);color:var(--maroon-dark);
+    box-shadow:0 8px 18px rgba(199,154,60,.4);
+  }
+  .btn-primary:hover{box-shadow:0 10px 22px rgba(199,154,60,.55);}
+  .btn-outline{
+    background:transparent;border:1.5px solid var(--maroon);color:var(--maroon);
+  }
+  .btn-ghost{background:var(--cream-2);color:var(--maroon-dark);}
+  .btn-wide{width:100%;}
+
+  /* ===== Quiz card ===== */
+  .quiz-card{
+    display:none;
+    background:var(--paper);
+    border-radius:22px;
+    border:1px solid var(--cream-2);
+    box-shadow:var(--shadow);
+    padding:22px 20px 20px;
+    animation:flipIn .35s ease;
+  }
+  @keyframes flipIn{
+    from{opacity:0; transform:rotateX(8deg) translateY(14px);}
+    to{opacity:1; transform:rotateX(0) translateY(0);}
+  }
+  .progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .qcount{font-family:'Cairo',sans-serif;font-weight:800;color:var(--maroon);font-size:14px;}
+  .progress-track{
+    flex:1;height:8px;background:var(--cream-2);border-radius:6px;margin:0 14px;overflow:hidden;
+  }
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--maroon));width:0%;transition:width .3s ease;border-radius:6px;}
+
+  .qtext{
+    font-family:'Cairo',sans-serif;font-weight:700;font-size:18px;line-height:1.9;
+    color:var(--ink);margin:6px 0 18px;
+    background:var(--cream);
+    border-right:5px solid var(--gold);
+    padding:14px 16px;border-radius:12px;
+  }
+  .options{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+  .option{
+    display:flex;align-items:center;gap:12px;
+    background:var(--paper);
+    border:1.5px solid var(--cream-2);
+    border-radius:14px;padding:13px 14px;
+    cursor:pointer;font-size:15px;font-weight:500;
+    transition:all .15s ease;
+    text-align:right;
+  }
+  .option:hover{border-color:var(--maroon-light);background:var(--cream);}
+  .option .tag{
+    width:28px;height:28px;border-radius:50%;background:var(--cream-2);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;color:var(--maroon);
+  }
+  .option.correct{background:var(--green-light);border-color:var(--green);}
+  .option.correct .tag{background:var(--green);color:#fff;}
+  .option.wrong{background:var(--red-light);border-color:var(--red);}
+  .option.wrong .tag{background:var(--red);color:#fff;}
+  .option.disabled{cursor:default;}
+  .option.dim{opacity:.55;}
+
+  .feedback{
+    display:none;align-items:center;gap:8px;
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;
+    padding:10px 14px;border-radius:12px;margin-bottom:10px;
+  }
+  .feedback.show{display:flex;}
+  .feedback.ok{background:var(--green-light);color:var(--green);}
+  .feedback.bad{background:var(--red-light);color:var(--red);}
+
+  .explain-btn{
+    display:none;width:100%;text-align:center;
+    background:var(--cream-2);color:var(--maroon-dark);
+    border:1px dashed var(--maroon-light);
+    padding:11px;border-radius:12px;font-family:'Cairo',sans-serif;
+    font-weight:700;font-size:13.5px;cursor:pointer;margin-bottom:10px;
+  }
+  .explain-btn.show{display:block;}
+  .explain-box{
+    display:none;background:#FFF9EE;border:1px solid var(--gold);
+    border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.9;
+    color:var(--maroon-dark);margin-bottom:14px;
+  }
+  .explain-box.show{display:block;}
+
+  .nav-row{display:flex;gap:10px;}
+  .next-btn{display:none;}
+  .next-btn.show{display:block;}
+
+  /* ===== Results ===== */
+  .results{display:none;}
+  .score-card{
+    background:linear-gradient(150deg,var(--maroon),var(--maroon-dark));
+    color:#fff;border-radius:24px;padding:30px 22px;text-align:center;
+    box-shadow:var(--shadow);margin-bottom:18px;position:relative;overflow:hidden;
+  }
+  .score-card::before{
+    content:"";position:absolute;inset:0;opacity:.1;
+    background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px);
+    background-size:16px 16px;
+  }
+  .score-ring{
+    position:relative;width:140px;height:140px;margin:0 auto 14px;
+    border-radius:50%;
+    background:conic-gradient(var(--gold) calc(var(--pct,0)*1%), rgba(255,255,255,.15) 0);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .score-ring::before{
+    content:"";position:absolute;inset:10px;border-radius:50%;background:var(--maroon-dark);
+  }
+  .score-ring b{position:relative;font-family:'Cairo',sans-serif;font-size:30px;}
+  .score-ring span{position:relative;font-size:11px;}
+  .score-title{position:relative;font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;margin-bottom:4px;}
+  .score-sub{position:relative;font-size:13px;color:#f1dfe3;}
+
+  .review-item{
+    background:var(--paper);border:1px solid var(--cream-2);border-radius:16px;
+    padding:14px 16px;margin-bottom:10px;
+  }
+  .review-item .rq{font-family:'Cairo',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:8px;line-height:1.8;}
+  .review-item .ra{font-size:13px;margin-bottom:4px;}
+  .review-item .ra b{font-family:'Cairo',sans-serif;}
+  .review-item .rex{
+    margin-top:8px;background:#FFF9EE;border-right:3px solid var(--gold);
+    padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.8;color:var(--maroon-dark);
+  }
+  .badge{
+    display:inline-block;font-size:11px;font-weight:800;border-radius:8px;padding:2px 8px;margin-inline-start:6px;
+  }
+  .badge.ok{background:var(--green-light);color:var(--green);}
+  .badge.bad{background:var(--red-light);color:var(--red);}
+
+  /* ===== Contact section ===== */
+  .contact-box{
+    background:var(--paper);border:1px solid var(--cream-2);border-radius:20px;
+    padding:20px;text-align:center;box-shadow:var(--shadow);margin-top:18px;
+  }
+  .contact-box h3{font-family:'Cairo',sans-serif;color:var(--maroon);margin:0 0 4px;font-size:16px;}
+  .contact-box p{font-size:12.5px;color:var(--ink-soft);margin:0 0 16px;}
+  .wa-btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;padding:14px;border-radius:14px;margin-bottom:10px;
+    font-family:'Cairo',sans-serif;font-weight:800;font-size:14.5px;
+    text-decoration:none;color:#fff;background:var(--green);
+    box-shadow:0 8px 16px rgba(47,125,92,.3);
+  }
+  .wa-btn.thanks{background:var(--maroon);box-shadow:0 8px 16px rgba(110,30,54,.3);}
+  .wa-btn svg{width:20px;height:20px;flex-shrink:0;}
+
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:11.5px;margin-top:22px;line-height:1.9;
+  }
+  footer b{color:var(--maroon);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 8 6 12a6 6 0 0012 0c0-4-3-6-6-10z" fill="#C79A3C"/><path d="M12 22v-9" stroke="#FBF5EC" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="name">ببساطة</div>
+        <div class="sub">اعداد مستر محمد سيد ومس نورهان ابراهيم</div>
+      </div>
+    </div>
+    <div class="timer" id="timerBox">10:00</div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="hero" id="startScreen">
+    <div class="eyebrow">مسابقة معلم مساعد &mdash; محور اللغة العربية &mdash; نموذج 10</div>
+    <h1>اختبار محاكي لأسئلة التنظيم والإدارة</h1>
+    <p>20 سؤالاً في 10 دقائق، بنفس روح أسئلة اللجنة، مع تصحيح تلقائي فوري وشرح مختصر بعد كل إجابة.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>20</b><span>سؤال</span></div>
+      <div class="hero-stat"><b>10</b><span>دقائق</span></div>
+      <div class="hero-stat"><b>1</b><span>محاولة</span></div>
+    </div>
+    <button class="btn btn-primary btn-wide" onclick="startQuiz()">ابدأ الاختبار الآن</button>
+  </div>
+
+  <!-- QUIZ CARD -->
+  <div class="quiz-card" id="quizCard">
+    <div class="progress-row">
+      <span class="qcount" id="qCount">١ / ٢٠</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="qtext" id="qText"></div>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="explain-btn" id="explainBtn" onclick="toggleExplain()">💡 اضغط لعرض الشرح</button>
+    <div class="explain-box" id="explainBox"></div>
+    <div class="nav-row">
+      <button class="btn btn-primary btn-wide next-btn" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="resultsScreen">
+    <div class="score-card">
+      <div class="score-ring" id="scoreRing"><b id="scoreNum">0/20</b><span>نتيجتك</span></div>
+      <div class="score-title" id="scoreTitle">نتيجتك جاهزة!</div>
+      <div class="score-sub" id="scoreSub"></div>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+
+  <div class="contact-box">
+    <h3>عايز باقي المحاور؟</h3>
+    <p>اشترك في المعسكر واحصل على كل المحاور والتخصصات أول بأول</p>
+    <a class="wa-btn" id="waJoin" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.6.1-.2.3-.7 1-.9 1.2-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.5 1 1-3.4-.2-.4C3.5 14.4 3 13.2 3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9z"/></svg>
+      للاشتراك في المعسكر والحصول على جميع المحاور
+    </a>
+    <a class="wa-btn thanks" id="waThanks" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.6.1-.2.3-.7 1-.9 1.2-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.5 1 1-3.4-.2-.4C3.5 14.4 3 13.2 3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9z"/></svg>
+      توجيه رسالة شكر لمستر محمد
+    </a>
+  </div>
+
+  <footer>
+    مقدم من صفحة <b>ببساطة</b><br>
+    اعداد مستر محمد سيد ومس نورهان ابراهيم — لجميع التخصصات
+  </footer>
+</div>
+
+<script>
+const PHONE = "201505191893";
+document.getElementById('waJoin').href = "https://wa.me/"+PHONE+"?text="+encodeURIComponent("السلام عليكم، عايز اشترك في المعسكر واحصل على جميع المحاور");
+document.getElementById('waThanks').href = "https://wa.me/"+PHONE+"?text="+encodeURIComponent("شكراً مستر محمد سيد على المجهود الرائع في صفحة ببساطة 🌱");
+
+const questions = [
+{q:"تتكوّن الجملة الفعلية من:",opts:["مبتدأ + خبر","فعل + فاعل","فعل + مفعول به","اسم + صفة"],correct:1,
+ exp:"الجملة الفعلية تتكون أساساً من فعل وفاعل، وقد يُضاف إليها مفعول به أو غيره من الفضلات."},
+{q:"إعراب المفعول به:",opts:["منصوب","مرفوع","مجرور","مجزوم"],correct:0,
+ exp:"المفعول به اسم يقع عليه فعل الفاعل، وهو من المنصوبات دائماً."},
+{q:"يُرفع جمع التكسير بـ:",opts:["الضمة","الألف","الواو","ثبوت النون"],correct:0,
+ exp:"جمع التكسير يُعرب بالحركات الأصلية كالاسم المفرد، فيُرفع بالضمة."},
+{q:"يُنصب جمع التكسير ويُجر بـ:",opts:["يُنصب بالفتحة ويُجر بالكسرة","ينصب بالياء ويجر بالكسرة","ينصب بالفتحة ويجر بالياء","ينصب بالكسرة ويجر بالفتحة"],correct:0,
+ exp:"جمع التكسير يُنصب بالفتحة ويُجر بالكسرة، مثل الاسم المفرد تماماً."},
+{q:"لا النافية للجنس تعمل عمل:",opts:["إنّ","كان","ظنّ","ليس"],correct:0,
+ exp:"لا النافية للجنس تعمل عمل إنّ، فتنصب الاسم (اسمها) وترفع الخبر (خبرها)، مثل: لا طالبَ مقصرٌ."},
+{q:"يأتي بعد الاسم النكرة غالباً:",opts:["حال","نعت (صفة)","مضاف إليه","مفعول به"],correct:1,
+ exp:"يأتي النعت (الصفة) بعد الاسم النكرة غالباً ليكمل معناه ويوضح صفة فيه، بخلاف الحال الذي يأتي بعد المعرفة غالباً."},
+{q:"ترتيب جملة \"أعجبتني السماءُ نجومُها\" من حيث الإعراب:",opts:["فعل + فاعل + بدل","فعل + مفعول + فاعل","فعل + فاعل + مفعول","فعل + مبتدأ + خبر"],correct:0,
+ exp:"\"أعجبتني\" فعل ومفعوله متصل به (ياء المتكلم)، \"السماء\" فاعل مرفوع، \"نجومها\" بدل بعض من كل من السماء."},
+{q:"اختر التكملة المناسبة للجملة: \"جاء الأميرُ ......\"",opts:["أحمدُ","أحمدَ","أحمٍد","أحمد"],correct:0,
+ exp:"\"أحمد\" ممنوعة من الصرف لأنها عَلَم على وزن الفعل، وهي هنا بدل أو عطف بيان مرفوع بالضمة دون تنوين: جاء الأميرُ أحمدُ."},
+{q:"اختر التكملة الصحيحة للبيت الشعري: \"لا ...... عن خلق وتأتي بمثله\":",opts:["تَنهَ","تنهى","تنهى عن","تنهي"],correct:0,
+ exp:"\"لا\" الناهية تجزم الفعل المضارع المعتل الآخر بحذف حرف العلة، فتكون الكلمة الصحيحة: تَنهَ."},
+{q:"الأفعال الخمسة هي كل فعل مضارع اتصلت به ألف الاثنين أو واو الجماعة أو ياء المخاطبة، وتُرفع بـ:",opts:["الضمة","ثبوت النون","الألف","ثبوت الواو"],correct:1,
+ exp:"الأفعال الخمسة تُرفع بثبوت النون، وتُنصب وتُجزم بحذفها."},
+{q:"ترتيب جملة «رأيتُ الأسدَ عينَهُ» من حيث الإعراب:",opts:["فعل + فاعل + مفعول به + توكيد معنوي","فعل + فاعل + بدل","فعل + فاعل + صفة","فعل + مفعول + بدل"],correct:0,
+ exp:"\"رأيت\" فعل وفاعل (تاء الفاعل)، \"الأسد\" مفعول به منصوب، \"عينه\" توكيد معنوي للأسد يفيد تحقيق الرؤية ذاتها."},
+{q:"يُبنى فعل الأمر على ما يُجزم به مضارعه مثل:",opts:["السكون، حذف حرف العلة، حذف النون، الفتح","الضم، الفتح، الكسر","ثبوت النون، السكون","الرفع دائماً"],correct:0,
+ exp:"يُبنى فعل الأمر على السكون إذا كان صحيح الآخر، وعلى حذف حرف العلة إذا كان معتل الآخر، وعلى حذف النون إذا كان من الأفعال الخمسة، وعلى الفتح إذا اتصلت به نون التوكيد."},
+{q:"تدخل (كان وأخواتها) على الجملة الاسمية فـ:",opts:["ترفع الاسم وتنصب الخبر","تنصب الاسم وترفع الخبر","تنصب الاسم والخبر","ترفع الاسم والخبر"],correct:0,
+ exp:"كان وأخواتها أفعال ناسخة ترفع المبتدأ ويُسمى اسمها، وتنصب الخبر ويُسمى خبرها."},
+{q:"ترتيب جملة «إنّ نصرَ اللهِ قريبٌ» من حيث الإعراب:",opts:["حرف ناسخ + اسم إنّ + مضاف إليه + خبر إنّ","حرف ناسخ + فعل + فاعل + خبر","حرف ناسخ + اسم إن + صفة + خبر","مبتدأ + مضاف إليه + خبر"],correct:0,
+ exp:"\"إنّ\" حرف ناسخ، \"نصر\" اسمها منصوب ومضاف، \"الله\" مضاف إليه مجرور، \"قريب\" خبرها مرفوع."},
+{q:"علامة إعراب الاسم المفرد هي:",opts:["الضمة رفعًا، الفتحة نصبًا، الكسرة جراً","الضمة رفعًا، الياء نصبًا وجراً","الألف رفعًا، الفتحة نصبًا","الواو رفعًا، الكسرة جراً"],correct:0,
+ exp:"الاسم المفرد يُعرب بالحركات الأصلية: الضمة للرفع، والفتحة للنصب، والكسرة للجر."},
+{q:"صياغة جملة مع العدد 50:",opts:["عندي خمسون سنة","عندي خمسين سنة","عندي خمسون سنوات","عندي خمسين سنوات"],correct:1,
+ exp:"العدد \"خمسين\" مجرور بالياء لأنه ملحق بجمع المذكر السالم يُعرب بالحروف (رفعاً بالواو، ونصباً وجراً بالياء)، وتمييزه مفرد منصوب: عندي خمسين سنة."},
+{q:"مثنى (عصا) هو:",opts:["عصاتان","عصوان","عصيان","عصاتين"],correct:1,
+ exp:"\"عصا\" اسم مقصور أصل ألفه واو، فعند التثنية تُرد الألف إلى أصلها: عصوان."},
+{q:"أي الأدوات الآتية تجزم فعلين؟",opts:["لم","لما","إنْ","إذا"],correct:2,
+ exp:"\"إنْ\" الشرطية من أدوات الشرط الجازمة التي تجزم فعلين (فعل الشرط وجوابه)، أما (لم، لما) فتجزم فعلاً واحداً، و(إذا) غير جازمة غالباً."},
+{q:"جمع كلمة \"قاضي\" هو:",opts:["قاضون وقضاة","قاضيات","أقضية","قواضٍ"],correct:0,
+ exp:"يُجمع \"قاضٍ\" جمع مذكر سالماً (قاضون رفعاً، قاضين نصباً وجراً)، ويُجمع أيضاً جمع تكسير (قضاة)."},
+{q:"تُكتب همزة \"امرؤ\" في حالة الرفع على:",opts:["الواو (لأن ما قبلها مضموم)","الألف","الياء","السطر"],correct:0,
+ exp:"همزة \"امرؤ\" المتوسطة تتبع حركة الحرف الأقوى بينها وبين ما قبلها؛ ففي حالة الرفع تكون مضمومة وما قبلها ساكن، فتُكتب على واو: امرؤٌ."}
+];
+
+let current = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timeLeft = 600;
+let timerId = null;
+let finished = false;
+
+function pad(n){return n.toString().padStart(2,'0');}
+
+function startQuiz(){
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizCard').style.display = 'block';
+  renderQuestion();
+  timerId = setInterval(tick, 1000);
+}
+
+function tick(){
+  timeLeft--;
+  const box = document.getElementById('timerBox');
+  box.textContent = pad(Math.floor(timeLeft/60))+':'+pad(timeLeft%60);
+  if(timeLeft <= 60) box.classList.add('warn');
+  if(timeLeft <= 0){
+    clearInterval(timerId);
+    finishQuiz();
+  }
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById('qCount').textContent = toArabicNum(current+1)+' / '+toArabicNum(questions.length);
+  document.getElementById('progressFill').style.width = ((current)/questions.length*100)+'%';
+  document.getElementById('qText').textContent = q.q;
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  const letters = ['أ','ب','ج','د'];
+  q.opts.forEach((opt, i)=>{
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.innerHTML = '<span class="tag">'+letters[i]+'</span><span>'+opt+'</span>';
+    div.onclick = ()=>selectOption(i);
+    box.appendChild(div);
+  });
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('explainBtn').className = 'explain-btn';
+  document.getElementById('explainBox').className = 'explain-box';
+  document.getElementById('explainBox').textContent = q.exp;
+  document.getElementById('nextBtn').className = 'next-btn';
+  document.getElementById('nextBtn').textContent = (current === questions.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+}
+
+function selectOption(i){
+  if(userAnswers[current] !== null) return; // already answered
+  userAnswers[current] = i;
+  const q = questions[current];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach((el, idx)=>{
+    el.classList.add('disabled');
+    if(idx === q.correct) el.classList.add('correct');
+    else if(idx === i) el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  const fb = document.getElementById('feedback');
+  fb.classList.add('show');
+  if(i === q.correct){
+    fb.classList.add('ok');
+    fb.textContent = '✔ إجابة صحيحة';
+  }else{
+    fb.classList.add('bad');
+    fb.textContent = '✘ إجابة خاطئة — الصحيح: ('+['أ','ب','ج','د'][q.correct]+') '+q.opts[q.correct];
+  }
+  document.getElementById('explainBtn').classList.add('show');
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function toggleExplain(){
+  document.getElementById('explainBox').classList.toggle('show');
+}
+
+function nextQuestion(){
+  if(current === questions.length-1){
+    finishQuiz();
+    return;
+  }
+  current++;
+  renderQuestion();
+}
+
+function toArabicNum(n){
+  const map = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+  return n.toString().split('').map(d=>map[d]||d).join('');
+}
+
+function finishQuiz(){
+  if(finished) return;
+  finished = true;
+  clearInterval(timerId);
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('resultsScreen').style.display = 'block';
+
+  let score = 0;
+  questions.forEach((q,i)=>{ if(userAnswers[i] === q.correct) score++; });
+  const pct = Math.round((score/questions.length)*100);
+  document.getElementById('scoreRing').style.setProperty('--pct', pct);
+  document.getElementById('scoreNum').textContent = score+'/'+questions.length;
+
+  let title, sub;
+  if(pct >= 85){title='ممتاز! مستوى قوي جداً 🌟'; sub='استمر على نفس المستوى، فاضل حاجة بسيطة.';}
+  else if(pct >= 60){title='جيد جداً، محتاج مراجعة بسيطة'; sub='راجع الأسئلة اللي غلطت فيها في قسم المراجعة تحت.';}
+  else{title='ابدأ المراجعة من دلوقتي 💪'; sub='ذاكر القواعد اللي غلطت فيها كويس وجرب تاني.';}
+  document.getElementById('scoreTitle').textContent = title;
+  document.getElementById('scoreSub').textContent = sub;
+
+  const letters = ['أ','ب','ج','د'];
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  questions.forEach((q,i)=>{
+    const ua = userAnswers[i];
+    const correct = ua === q.correct;
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML =
+      '<div class="rq">'+toArabicNum(i+1)+'. '+q.q+
+        '<span class="badge '+(correct?'ok':'bad')+'">'+(correct?'صحيحة':'خاطئة')+'</span></div>'+
+      '<div class="ra">إجابتك: <b>'+(ua===null? 'لم تُجب' : '('+letters[ua]+') '+q.opts[ua])+'</b></div>'+
+      (correct? '' : '<div class="ra">الإجابة الصحيحة: <b>('+letters[q.correct]+') '+q.opts[q.correct]+'</b></div>')+
+      '<div class="rex">💡 '+q.exp+'</div>';
+    list.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
